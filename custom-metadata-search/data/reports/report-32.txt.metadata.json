@@ -1,0 +1,42 @@
+{
+  "metadataAttributes": {
+    "author": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "Zhang Wei"
+      }
+    },
+    "product_model": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "TQ-80"
+      }
+    },
+    "projects": {
+      "value": {
+        "type": "STRING_LIST",
+        "stringListValue": [
+          "Osprey"
+        ]
+      }
+    },
+    "status": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "draft"
+      }
+    },
+    "department": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "Research"
+      }
+    },
+    "doc_id": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "DOC-1032"
+      }
+    }
+  }
+}

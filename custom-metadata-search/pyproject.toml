@@ -1,0 +1,16 @@
+[project]
+name = "custom-metadata-search-sample"
+version = "0.1.0"
+description = "Find documents by their metadata with searchable metadata fields in Amazon Bedrock Managed Knowledge Base"
+requires-python = ">=3.10"
+dependencies = [
+    "boto3>=1.43.126",
+]
+
+[dependency-groups]
+dev = [
+    "boto3-stubs[bedrock-agent,bedrock-agent-runtime,cloudformation,cognito-idp,secretsmanager]>=1.43.126",
+    "mypy>=2.4.0",
+    "pytest>=9.1.1",
+    "ruff>=0.17.2",
+]
