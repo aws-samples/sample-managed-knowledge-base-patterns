@@ -1,0 +1,30 @@
+{
+	"name": "custom-metadata-search-backend",
+	"private": true,
+	"version": "0.1.0",
+	"type": "module",
+	"scripts": {
+		"dev": "tsx watch src/index.ts",
+		"build": "esbuild src/index.ts --bundle --platform=node --target=node24 --format=cjs --outfile=dist/index.cjs",
+		"lint": "oxlint src",
+		"test": "vitest run",
+		"typecheck": "tsc --noEmit --strict --target es2023 --lib ES2023 --types node --skipLibCheck --module esnext --moduleResolution bundler --allowImportingTsExtensions --verbatimModuleSyntax --moduleDetection force --resolveJsonModule --noUnusedLocals --noUnusedParameters --erasableSyntaxOnly --noFallthroughCasesInSwitch src/index.ts src/*.test.ts"
+	},
+	"dependencies": {
+		"@aws-sdk/client-bedrock-agent": "^3.1179.0",
+		"@aws-sdk/client-bedrock-agent-runtime": "^3.1179.0",
+		"@aws-sdk/client-ssm": "^3.1179.0",
+		"@hono/node-server": "^2.1.11",
+		"aws-jwt-verify": "^5.2.1",
+		"hono": "^4.13.23"
+	},
+	"devDependencies": {
+		"@types/node": "^24.19.2",
+		"esbuild": "^0.28.2",
+		"oxlint": "^1.88.0",
+		"tsx": "^4.23.15",
+		"typescript": "~6.0.3",
+		"vitest": "^5.0.5"
+	},
+	"license": "MIT-0"
+}
