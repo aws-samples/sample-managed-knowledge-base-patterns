@@ -36,6 +36,11 @@ authorization behavior.
 - [aws-quick-acl](aws-quick-acl/SECURITY.md): why the embed harness must
   never accept a user identity from the request, and how Quick's identity
   reaches Bedrock's ACL filtering.
+- [custom-metadata-search](custom-metadata-search/SECURITY.md): why a
+  searchable metadata field is not an access control, why the department
+  filter must come from the verified ID token on the server, and how an AWS
+  Lambda Web Function behind Amazon CloudFront separates "the request came
+  through the distribution" from "the request came from this user".
 - [ingestion-events](ingestion-events/SECURITY.md): what the
   ingestion log group, the events, and the event capture log group expose,
   and what each role is allowed to call.
