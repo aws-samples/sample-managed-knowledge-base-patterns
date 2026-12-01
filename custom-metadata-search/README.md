@@ -145,7 +145,7 @@ Commands in this README run from the `custom-metadata-search` directory unless a
 - AWS credentials for an identity that can:
   - Deploy and delete AWS CDK stacks, which create the resources listed in [What gets deployed](#what-gets-deployed).
   - Run the scripts. They read the stack outputs (`cloudformation:DescribeStacks`), wait for or start ingestion jobs (`bedrock:ListIngestionJobs`, `bedrock:GetIngestionJob`, and `bedrock:StartIngestionJob`), read and update the knowledge base (`bedrock:GetKnowledgeBase`, `bedrock:UpdateKnowledgeBase`, and `iam:PassRole` on the knowledge base role, because `UpdateKnowledgeBase` takes the role again), and search it (`bedrock:Retrieve`).
-  - Ask through agentic retrieval. `04_ask.py` needs the [permissions for agentic retrieval](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html).
+  - Ask through agentic retrieval. `04_ask.py` also needs `bedrock:AgenticRetrieveStream`, `bedrock:GetDocumentContent`, and `bedrock:InvokeModelWithResponseStream`, as described in the [permissions for agentic retrieval](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html).
 
 ## Cost
 
