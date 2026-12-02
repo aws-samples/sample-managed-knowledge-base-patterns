@@ -333,18 +333,30 @@ describe("POST /api/search", () => {
 		expect(calls.search).toEqual([]);
 	});
 
-	test("an error that the caller can act on keeps its status and message", async () => {
+	test.each([
+		["ValidationException", 400],
+		["ConflictException", 409],
+		["ThrottlingException", 429],
+	])("a %s keeps its status %i with a fixed message", async (name, status) => {
+		const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
 		const service = fakeKnowledgeBase().service;
 		service.search = async () => {
-			throw Object.assign(new Error("Too many requests"), {
-				name: "ThrottlingException",
-			});
+			throw Object.assign(
+				new Error("Role arn:aws:iam::123456789012:role/secret-role failed"),
+				{ name },
+			);
 		};
 		const response = await appWith(service).request(
 			request("/api/search", ADMIN, { body: { query: "XR-350" } }),
 		);
-		expect(response.status).toBe(429);
-		expect(await response.json()).toEqual({ message: "Too many requests" });
+		expect(response.status).toBe(status);
+		const text = await response.text();
+		expect(text).not.toContain("123456789012");
+		expect(text).not.toContain(name);
+		expect(JSON.parse(text)).toEqual({ message: expect.any(String) });
+		expect(response.headers.get("Cache-Control")).toBe("no-store");
+		expect(warn).toHaveBeenCalled();
+		warn.mockRestore();
 	});
 
 	test("any other error is 500 without its details", async () => {

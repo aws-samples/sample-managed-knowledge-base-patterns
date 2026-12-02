@@ -34,11 +34,29 @@ export const MAX_TEXT_LENGTH = 1000;
 
 const DEFAULT_HEARTBEAT_MS = 15_000;
 
-/** AWS errors that the caller can act on, with the HTTP status to answer. */
-const AWS_ERROR_STATUS: Record<string, 400 | 409 | 429> = {
-	ValidationException: 400,
-	ConflictException: 409,
-	ThrottlingException: 429,
+/**
+ * AWS errors that the caller can act on, with the HTTP status and the message
+ * to answer. The message is written here, because the message of an AWS
+ * error can include ARNs and other details of the account.
+ */
+const AWS_ERRORS: Record<
+	string,
+	{ status: 400 | 409 | 429; message: string }
+> = {
+	ValidationException: {
+		status: 400,
+		message:
+			"Amazon Bedrock rejected the request. See the logs of the web function.",
+	},
+	ConflictException: {
+		status: 409,
+		message:
+			"The knowledge base is busy, for example with another update. Try again when its status is ACTIVE.",
+	},
+	ThrottlingException: {
+		status: 429,
+		message: "Too many requests. Try again in a moment.",
+	},
 };
 
 /** Read a text field of a JSON body, or fail with a message for the caller. */
@@ -186,11 +204,14 @@ export function createApp(options: AppOptions) {
 		if (error instanceof InvalidRequestError) {
 			return c.json({ message: error.message }, 400);
 		}
-		const status = AWS_ERROR_STATUS[error.name];
-		if (status) {
-			// These messages describe the request, such as a field type that
-			// can't change, so the caller can act on them.
-			return c.json({ message: error.message }, status);
+		const known = Object.hasOwn(AWS_ERRORS, error.name)
+			? AWS_ERRORS[error.name]
+			: undefined;
+		if (known) {
+			// The caller gets the status and a fixed message. The details of
+			// the AWS error go to the log group only.
+			console.warn(`${c.req.method} ${c.req.path} failed:`, error);
+			return c.json({ message: known.message }, known.status);
 		}
 		console.error(`${c.req.method} ${c.req.path} failed:`, error);
 		return c.json(

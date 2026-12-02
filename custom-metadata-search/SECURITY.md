@@ -58,7 +58,7 @@ The web function has one execution role for every route, and that role is allowe
 
 Access fails closed. A request without a valid ID token gets `401` before any route runs. A request sent directly to the endpoint gets `403` from Lambda. A user who isn't an administrator gets `403` when changing the fields. If the server can't load the app client ID, every request fails with `500` instead of skipping the audience check.
 
-Error responses carry a short message and never the details of an AWS error, which can include ARNs. The details go to the log group of the web function. A rejected token is logged with the kind of error, such as an expired token, and never with the token or any part of it.
+Error responses carry a short message that the server writes, and never the details of an AWS error, which can include ARNs. A `ValidationException`, `ConflictException`, or `ThrottlingException` from Amazon Bedrock keeps its status code (`400`, `409`, or `429`) with a fixed message, and any other error is a `500` (`AWS_ERRORS` in `backend/src/app.ts`). The details go to the log group of the web function. A rejected token is logged with the kind of error, such as an expired token, and never with the token or any part of it.
 
 API responses carry `Cache-Control: no-store`. The CloudFront cache policy of `/api/*` includes the `Authorization` header in the cache key, which CloudFront requires in order to forward the header, and caches for at most one second. Together, a response is never served to another user.
 
