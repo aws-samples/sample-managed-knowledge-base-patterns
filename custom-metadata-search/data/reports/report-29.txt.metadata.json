@@ -1,0 +1,43 @@
+{
+  "metadataAttributes": {
+    "author": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "Paulo Santos"
+      }
+    },
+    "product_model": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "HV-1200"
+      }
+    },
+    "projects": {
+      "value": {
+        "type": "STRING_LIST",
+        "stringListValue": [
+          "Quartz",
+          "Plant 2 expansion"
+        ]
+      }
+    },
+    "status": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "draft"
+      }
+    },
+    "department": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "Quality"
+      }
+    },
+    "doc_id": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "DOC-1029"
+      }
+    }
+  }
+}

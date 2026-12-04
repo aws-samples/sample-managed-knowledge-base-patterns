@@ -1,0 +1,43 @@
+{
+  "metadataAttributes": {
+    "author": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "Richard Roe"
+      }
+    },
+    "product_model": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "XR-350"
+      }
+    },
+    "projects": {
+      "value": {
+        "type": "STRING_LIST",
+        "stringListValue": [
+          "Sparrow",
+          "Kestrel"
+        ]
+      }
+    },
+    "status": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "archived"
+      }
+    },
+    "department": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "Field Service"
+      }
+    },
+    "doc_id": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "DOC-1006"
+      }
+    }
+  }
+}

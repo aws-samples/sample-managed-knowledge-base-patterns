@@ -1,0 +1,42 @@
+{
+  "metadataAttributes": {
+    "author": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "Mary Major"
+      }
+    },
+    "product_model": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "HV-1200"
+      }
+    },
+    "projects": {
+      "value": {
+        "type": "STRING_LIST",
+        "stringListValue": [
+          "Cobalt"
+        ]
+      }
+    },
+    "status": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "approved"
+      }
+    },
+    "department": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "Field Service"
+      }
+    },
+    "doc_id": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "DOC-1004"
+      }
+    }
+  }
+}

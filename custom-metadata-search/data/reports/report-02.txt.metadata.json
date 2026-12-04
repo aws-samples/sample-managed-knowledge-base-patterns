@@ -1,0 +1,42 @@
+{
+  "metadataAttributes": {
+    "author": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "Mary Major"
+      }
+    },
+    "product_model": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "XR-350"
+      }
+    },
+    "projects": {
+      "value": {
+        "type": "STRING_LIST",
+        "stringListValue": [
+          "Osprey"
+        ]
+      }
+    },
+    "status": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "draft"
+      }
+    },
+    "department": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "Field Service"
+      }
+    },
+    "doc_id": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "DOC-1002"
+      }
+    }
+  }
+}

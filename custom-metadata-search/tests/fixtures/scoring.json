@@ -1,0 +1,79 @@
+{
+  "reportIds": [
+    {
+      "documentId": "s3://amzn-s3-demo-bucket/reports/report-37.txt",
+      "reportId": "report-37"
+    },
+    {
+      "documentId": "s3://amzn-s3-demo-bucket/reports/report-02.txt",
+      "reportId": "report-02"
+    },
+    {
+      "documentId": "s3://amzn-s3-demo-bucket/nested/folder/report-50.txt",
+      "reportId": "report-50"
+    },
+    {
+      "documentId": "report-08.txt",
+      "reportId": "report-08"
+    },
+    {
+      "documentId": "s3://amzn-s3-demo-bucket/reports/notes.final.txt",
+      "reportId": "notes.final"
+    }
+  ],
+  "scores": [
+    {
+      "name": "four of five relevant reports are returned, after a report that isn't relevant",
+      "expected": ["report-01", "report-02", "report-03", "report-04", "report-05"],
+      "returned": ["report-37", "report-05", "report-03", "report-01", "report-04"],
+      "relevant": 4,
+      "possible": 5
+    },
+    {
+      "name": "more than five reports are relevant, so five is the most a question can score",
+      "expected": [
+        "report-02",
+        "report-06",
+        "report-15",
+        "report-19",
+        "report-23",
+        "report-27",
+        "report-31",
+        "report-40",
+        "report-44",
+        "report-48"
+      ],
+      "returned": ["report-39", "report-15", "report-31", "report-48", "report-44"],
+      "relevant": 4,
+      "possible": 5
+    },
+    {
+      "name": "one report is relevant and it is returned",
+      "expected": ["report-08"],
+      "returned": ["report-08", "report-01", "report-02", "report-03", "report-04"],
+      "relevant": 1,
+      "possible": 1
+    },
+    {
+      "name": "no relevant report is returned",
+      "expected": ["report-06", "report-12"],
+      "returned": ["report-01", "report-02", "report-03", "report-04", "report-05"],
+      "relevant": 0,
+      "possible": 2
+    },
+    {
+      "name": "nothing is returned",
+      "expected": ["report-06", "report-12"],
+      "returned": [],
+      "relevant": 0,
+      "possible": 2
+    },
+    {
+      "name": "a report that is returned twice counts once",
+      "expected": ["report-06", "report-12"],
+      "returned": ["report-06", "report-06", "report-12"],
+      "relevant": 2,
+      "possible": 2
+    }
+  ]
+}
