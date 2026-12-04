@@ -2,6 +2,8 @@
 
 This sample shows how searchable metadata fields in Amazon Bedrock Managed Knowledge Base let users find documents by attributes such as the author, the product model, or the project, even when those words never appear in the document text. You deploy a knowledge base of fictitious AnyCompany service reports with the AWS Cloud Development Kit (AWS CDK), measure a labeled set of questions with the `Retrieve` API from Python, make four metadata fields searchable with `UpdateKnowledgeBase`, and measure again. An optional web app does the same from a browser.
 
+The sample is serverless from end to end. Managed Knowledge Base is a fully managed RAG service, so there is no vector store to provision, and the web app runs on an AWS Lambda Web Function behind Amazon CloudFront.
+
 ## How searchable metadata fields work
 
 Each document in a managed knowledge base can carry custom metadata attributes. For an Amazon S3 data source, they are in a `.metadata.json` file next to the document. By default, retrieval matches a question against the document text only, so a question about an attribute that isn't in the text finds other documents.
@@ -43,13 +45,13 @@ The numbers in the diagram are these steps:
 | Ingestion job                       | Started by the deploy, and again by any deploy that changes the reports                                                                                                                                   |
 | AWS Lambda functions and log groups | AWS CDK adds these to upload the files, start the ingestion job, and empty the buckets when you delete the stack. They run only during `cdk deploy` and `cdk destroy`.                                    |
 
-| Web app resource               | Details                                                                                                                                                                                                                  |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Amazon CloudFront distribution | Serves the React app from a private S3 bucket and sends `/api/*` to the web function. Both origins use origin access control (OAC).                                                                                      |
+| Web app resource               | Details                                                                                                                                                                                                                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Amazon CloudFront distribution | Serves the React app from a private S3 bucket and sends `/api/*` to the web function. Both origins use origin access control (OAC).                                                                                                                                  |
 | AWS Lambda Web Function        | An HTTP server (Hono on Node.js 24) with an endpoint that uses IAM authorization. Its resource-based policy allows only this distribution to call it. Its code is in a second, versioned S3 bucket that AWS CDK manages. Its logs go to two log groups of the stack. |
-| Amazon Cognito user pool       | Managed login with the authorization code flow and PKCE. Two demo users: an administrator and a member of the Quality department. Users can't sign themselves up.                                                        |
-| AWS Secrets Manager secret     | The generated password of the demo users                                                                                                                                                                                 |
-| AWS Systems Manager parameter  | The ID of the app client, which the web function reads when it starts                                                                                                                                                    |
+| Amazon Cognito user pool       | Managed login with the authorization code flow and PKCE. Two demo users: an administrator and a member of the Quality department. Users can't sign themselves up.                                                                                                    |
+| AWS Secrets Manager secret     | The generated password of the demo users                                                                                                                                                                                                                             |
+| AWS Systems Manager parameter  | The ID of the app client, which the web function reads when it starts                                                                                                                                                                                                |
 
 ## Repository structure
 
@@ -457,18 +459,18 @@ Every script takes `--stack-name` (default `custom-metadata-search`) and `--regi
 
 ## Troubleshooting
 
-| Symptom                                                      | What to check                                                                                                                                                          |
-| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Stack custom-metadata-search isn't deployed`                | Deploy first, or pass the `--region` or `--stack-name` you deployed with.                                                                                              |
-| `Unknown parameter in input: "metadataConfigurations"`       | Update Boto3 to 1.43.126 or later with `uv sync`, or `pip install "boto3>=1.43.126"`.                                                                                  |
-| The numbers right after an update are lower than expected    | Results can take a moment to settle. Run `02_measure.py` with `--until-stable`.                                                                                        |
-| The knowledge base is `UPDATE_UNSUCCESSFUL`                  | Read `failureReasons`, which `03_make_searchable.py` prints. A common cause is a field that was removed and added again with another type.                             |
-| `Some documents weren't ingested`                            | Read the `failure:` lines of `01_sync.py`. Check that no `STRING_LIST` attribute has more than 10 values.                                                              |
-| `AccessDeniedException` from `AgenticRetrieveStream`         | Add the [permissions for agentic retrieval](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html) to the identity that runs `04_ask.py`. |
-| `AccessDeniedException` for `iam:PassRole` from `UpdateKnowledgeBase` | Allow the identity that runs `03_make_searchable.py` to pass the knowledge base role to `bedrock.amazonaws.com`. |
-| An API request of the web app fails with `500` | Read the log group of the web function, which is the `BackendLogs` log group of the stack. The server writes one line for each request and the details of each error. Log events can take a few minutes to arrive. |
-| `cdk deploy` fails on a `AWS::Lambda::WebFunction` resource  | Check that Lambda Web Functions are available in your Region, or deploy with `-c deployWebApp=false`.                                                                  |
-| `cdk deploy` reports that the environment isn't bootstrapped | Run `npx cdk bootstrap` in `infra/` once for the account and Region.                                                                                                   |
+| Symptom                                                               | What to check                                                                                                                                                                                                      |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Stack custom-metadata-search isn't deployed`                         | Deploy first, or pass the `--region` or `--stack-name` you deployed with.                                                                                                                                          |
+| `Unknown parameter in input: "metadataConfigurations"`                | Update Boto3 to 1.43.126 or later with `uv sync`, or `pip install "boto3>=1.43.126"`.                                                                                                                              |
+| The numbers right after an update are lower than expected             | Results can take a moment to settle. Run `02_measure.py` with `--until-stable`.                                                                                                                                    |
+| The knowledge base is `UPDATE_UNSUCCESSFUL`                           | Read `failureReasons`, which `03_make_searchable.py` prints. A common cause is a field that was removed and added again with another type.                                                                         |
+| `Some documents weren't ingested`                                     | Read the `failure:` lines of `01_sync.py`. Check that no `STRING_LIST` attribute has more than 10 values.                                                                                                          |
+| `AccessDeniedException` from `AgenticRetrieveStream`                  | Add the [permissions for agentic retrieval](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html) to the identity that runs `04_ask.py`.                                             |
+| `AccessDeniedException` for `iam:PassRole` from `UpdateKnowledgeBase` | Allow the identity that runs `03_make_searchable.py` to pass the knowledge base role to `bedrock.amazonaws.com`.                                                                                                   |
+| An API request of the web app fails with `500`                        | Read the log group of the web function, which is the `BackendLogs` log group of the stack. The server writes one line for each request and the details of each error. Log events can take a few minutes to arrive. |
+| `cdk deploy` fails on a `AWS::Lambda::WebFunction` resource           | Check that Lambda Web Functions are available in your Region, or deploy with `-c deployWebApp=false`.                                                                                                              |
+| `cdk deploy` reports that the environment isn't bootstrapped          | Run `npx cdk bootstrap` in `infra/` once for the account and Region.                                                                                                                                               |
 
 ## Development
 
