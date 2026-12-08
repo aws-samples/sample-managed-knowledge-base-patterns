@@ -34,7 +34,7 @@ One execution environment serves many requests at the same time. The verified us
 
 ### 4. The department filter comes from the verified token, never from the request.
 
-For a user with a `custom:department` attribute, `filterFor` in `backend/src/filters.ts` returns a metadata filter on that department, and both the search and the ask routes pass it to Amazon Bedrock. Nothing in the request body or in the question can add, change, or remove the filter. `backend/src/app.test.ts` has a test that tries.
+Only members of the `admins` group can search across departments. For other users, `filterFor` in `backend/src/filters.ts` returns a filter on their verified `custom:department`. Both search and ask return `403` before calling Amazon Bedrock if the attribute is missing or empty. Nothing in the request body or in the question can add, change, or remove the filter. `backend/src/app.test.ts` has a test that tries.
 
 Two settings of the user pool keep the attribute trustworthy (`infra/lib/constructs/identity.ts`): users can't sign themselves up, and the app client can't write `custom:department`, so a user can't change their own department.
 

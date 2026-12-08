@@ -87,7 +87,7 @@ export function StatusPanel({
 									<Box variant="small">
 										{user.isAdmin
 											? "Administrator: can change the searchable fields"
-											: "Can search and ask. Can't change the searchable fields."}
+											: "An assigned department is required to search and ask."}
 									</Box>
 									{user.department && (
 										<Box variant="small">Department: {user.department}</Box>
@@ -105,7 +105,7 @@ export function StatusPanel({
 					))}
 				</Alert>
 			)}
-			{user.department && (
+			{!user.isAdmin && user.department && (
 				<Alert
 					type="info"
 					header={`Limited to the ${user.department} department`}

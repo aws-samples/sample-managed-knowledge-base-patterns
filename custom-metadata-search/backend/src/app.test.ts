@@ -14,11 +14,20 @@ import type { Question, SearchResult } from "./types.ts";
 
 const ADMIN = "admin-token";
 const QUALITY = "quality-token";
+const ADMIN_WITH_DEPARTMENT = "admin-with-department-token";
+const NO_DEPARTMENT = "no-department-token";
+const EMPTY_DEPARTMENT = "empty-department-token";
 
-/** The claims that Amazon Cognito puts into the ID tokens of the demo users. */
+/** Verified Cognito claims for the users exercised by the routes. */
 const CLAIMS: Record<string, IdTokenClaims> = {
 	[ADMIN]: { email: "admin@example.com", "cognito:groups": ["admins"] },
 	[QUALITY]: { email: "quality@example.com", "custom:department": "Quality" },
+	[ADMIN_WITH_DEPARTMENT]: {
+		"cognito:groups": ["admins"],
+		"custom:department": "Quality",
+	},
+	[NO_DEPARTMENT]: {},
+	[EMPTY_DEPARTMENT]: { "custom:department": "" },
 };
 
 const verifier: TokenVerifier = async (token) => {
@@ -195,6 +204,27 @@ describe("authentication", () => {
 	});
 });
 
+describe("department authorization", () => {
+	test.each([NO_DEPARTMENT, EMPTY_DEPARTMENT])("%s cannot search or ask", async (token) => {
+		const { service, calls } = fakeKnowledgeBase();
+		const app = appWith(service);
+		const search = await app.request(
+			request("/api/search", token, { body: { query: "Reports" } }),
+		);
+		const ask = await app.request(
+			request("/api/ask", token, { body: { question: "Which reports?" } }),
+		);
+		for (const response of [search, ask]) {
+			expect(response.status).toBe(403);
+			expect(await response.json()).toEqual({
+				message: "A department is required to search or ask questions.",
+			});
+		}
+		expect(calls.search).toEqual([]);
+		expect(calls.ask).toEqual([]);
+	});
+});
+
 describe("GET /api/knowledge-base", () => {
 	test("returns the knowledge base and the user from the token", async () => {
 		const response = await appWith().request(
@@ -273,10 +303,10 @@ describe("PUT /api/searchable-fields", () => {
 });
 
 describe("POST /api/search", () => {
-	test("an administrator searches every report", async () => {
+	test.each([ADMIN, ADMIN_WITH_DEPARTMENT])("%s searches every report", async (token) => {
 		const { service, calls } = fakeKnowledgeBase();
 		const response = await appWith(service).request(
-			request("/api/search", ADMIN, { body: { query: " XR-350 " } }),
+			request("/api/search", token, { body: { query: " XR-350 " } }),
 		);
 		expect(response.status).toBe(200);
 		expect(calls.search).toEqual([{ query: "XR-350", filter: undefined }]);
@@ -430,9 +460,10 @@ describe("POST /api/ask", () => {
 	const ask = (token: string, body: unknown = { question: "Who wrote it?" }) =>
 		request("/api/ask", token, { body });
 
-	test("streams the trace, the answer, and the cited reports as server-sent events", async () => {
-		const { service } = fakeKnowledgeBase(EVENTS);
-		const response = await appWith(service).request(ask(ADMIN));
+	test.each([ADMIN, ADMIN_WITH_DEPARTMENT])("%s gets an unfiltered answer stream", async (token) => {
+		const { service, calls } = fakeKnowledgeBase(EVENTS);
+		const response = await appWith(service).request(ask(token));
+		expect(calls.ask).toEqual([{ question: "Who wrote it?", filter: undefined }]);
 		expect(response.status).toBe(200);
 		expect(response.headers.get("Content-Type")).toBe("text/event-stream");
 		expect(response.headers.get("Cache-Control")).toBe("no-store");

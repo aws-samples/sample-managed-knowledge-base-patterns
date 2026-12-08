@@ -169,7 +169,7 @@ describe("filterFor", () => {
 		).toEqual({ equals: { key: "department", value: "Quality" } });
 	});
 
-	test("a user without a department has no filter", () => {
+	test("an administrator without a department has no filter", () => {
 		expect(
 			filterFor({ email: null, isAdmin: true, department: null }),
 		).toBeUndefined();

@@ -7,7 +7,7 @@ import {
 	requireUser,
 	type TokenVerifier,
 } from "./auth.ts";
-import { filterFor } from "./filters.ts";
+import { DepartmentRequiredError, filterFor } from "./filters.ts";
 import {
 	InvalidRequestError,
 	type KnowledgeBaseService,
@@ -139,13 +139,13 @@ export function createApp(options: AppOptions) {
 	});
 
 	app.post("/api/search", async (c) => {
-		const query = textField(await jsonBody(c.req.raw), "query");
-		const user = c.get("user");
 		// The filter comes from the user's verified claims, never from the body.
+		const filter = filterFor(c.get("user"));
+		const query = textField(await jsonBody(c.req.raw), "query");
 		const response: SearchResponse = {
 			query,
-			departmentFilter: user.department,
-			results: await knowledgeBase.search(query, filterFor(user)),
+			departmentFilter: filter?.equals.value ?? null,
+			results: await knowledgeBase.search(query, filter),
 		};
 		return c.json(response);
 	});
@@ -156,16 +156,12 @@ export function createApp(options: AppOptions) {
 	});
 
 	app.post("/api/ask", async (c) => {
+		const filter = filterFor(c.get("user"));
 		const question = textField(await jsonBody(c.req.raw), "question");
-		const user = c.get("user");
 		const abort = new AbortController();
 		// Start the request before the response, so that an error such as a
 		// missing permission is still a JSON response with a status code.
-		const events = await knowledgeBase.ask(
-			question,
-			filterFor(user),
-			abort.signal,
-		);
+		const events = await knowledgeBase.ask(question, filter, abort.signal);
 
 		c.header("Content-Type", "text/event-stream");
 		c.header("X-Accel-Buffering", "no");
@@ -176,7 +172,7 @@ export function createApp(options: AppOptions) {
 			}, options.heartbeatMs ?? DEFAULT_HEARTBEAT_MS);
 			try {
 				for await (const event of events) {
-					const askEvent = toAskEvent(event, user.department);
+					const askEvent = toAskEvent(event, filter?.equals.value ?? null);
 					if (askEvent) {
 						await output.write(formatSse(askEvent));
 					}
@@ -201,6 +197,12 @@ export function createApp(options: AppOptions) {
 
 	app.onError((error, c) => {
 		c.header("Cache-Control", "no-store");
+		if (error instanceof DepartmentRequiredError) {
+			return c.json(
+				{ message: "A department is required to search or ask questions." },
+				403,
+			);
+		}
 		if (error instanceof InvalidRequestError) {
 			return c.json({ message: error.message }, 400);
 		}

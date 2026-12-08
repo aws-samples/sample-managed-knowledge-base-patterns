@@ -171,9 +171,9 @@ export function SearchView({ api, state, questions }: SearchViewProps) {
 						<FormField
 							label="Question set"
 							description={
-								state.user.department
-									? "Pick a labeled question of the sample to search for it."
-									: "Pick a labeled question to see which results are relevant."
+								state.user.isAdmin
+									? "Pick a labeled question to see which results are relevant."
+									: "Pick a labeled question of the sample to search for it."
 							}
 						>
 							<Select

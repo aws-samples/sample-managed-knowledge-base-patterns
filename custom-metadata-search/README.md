@@ -30,7 +30,7 @@ The numbers in the diagram are these steps:
 6. The browser opens the web app through Amazon CloudFront and calls `/api/*` on the same origin with the ID token.
 7. CloudFront serves the React app from a private S3 bucket.
 8. CloudFront signs each `/api/*` request and sends it to the Lambda Web Function, whose endpoint accepts requests only from this distribution.
-9. The server verifies the ID token, adds a department filter for a user who has a department, and calls `Retrieve`, `AgenticRetrieveStream`, or, for an administrator, `UpdateKnowledgeBase`.
+9. The server verifies the ID token, limits non-admin searches to the user's assigned department, and calls `Retrieve`, `AgenticRetrieveStream`, or, for an administrator, `UpdateKnowledgeBase`.
 
 ## What gets deployed
 
@@ -406,7 +406,7 @@ The API is one HTTP server that runs as an AWS Lambda Web Function. Two separate
 1. The request must come through the distribution. The endpoint uses IAM authorization (`IamAuth`), and the web function's resource-based policy allows only this CloudFront distribution to call it. CloudFront signs each request with origin access control. A request sent to the endpoint's own domain name gets `403` from Lambda and never reaches the server.
 2. The request must carry a user's ID token. Lambda knows nothing about the users of the web app, so the server verifies the Amazon Cognito ID token in the `Authorization` header itself: the signature, the issuer, the audience, the expiry, and that it's an ID token. Origin access control for a web function leaves the viewer's `Authorization` header in place and puts CloudFront's signature in a separate header, so the token reaches the server unchanged.
 
-After that, the server reads two things from the verified token. Members of the `admins` group can change the searchable fields. For a user with a `custom:department` attribute, the server adds a metadata filter on that department to every search and every question. The filter never comes from the request body or from the question.
+After that, the server reads two things from the verified token. Members of the `admins` group can search across departments and change the searchable fields. For other users, the server adds a metadata filter on their `custom:department` to every search and every question. If the attribute is missing or empty, the server returns `403` before calling Amazon Bedrock. The filter never comes from the request body or from the question.
 
 One execution environment of a web function serves many requests at the same time. The server keeps each user's identity in the context of that request and never in a module-level variable, where another request could read it.
 
