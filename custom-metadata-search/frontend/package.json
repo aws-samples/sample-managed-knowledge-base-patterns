@@ -1,0 +1,38 @@
+{
+	"name": "custom-metadata-search-frontend",
+	"private": true,
+	"version": "0.1.0",
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"build": "npm run tsc:app -- src/main.tsx && vite build",
+		"lint": "oxlint --react-plugin --disable-unicorn-plugin -D react/rules-of-hooks -W react/only-export-components",
+		"preview": "vite preview",
+		"test": "vitest run",
+		"typecheck": "npm run typecheck:app && npm run typecheck:node",
+		"tsc:app": "tsc --noEmit --strict --target es2023 --lib ES2023,DOM --module esnext --moduleResolution bundler --types vite/client --allowArbitraryExtensions --skipLibCheck --allowImportingTsExtensions --verbatimModuleSyntax --moduleDetection force --resolveJsonModule --jsx react-jsx --noUnusedLocals --noUnusedParameters --erasableSyntaxOnly --noFallthroughCasesInSwitch",
+		"typecheck:app": "npm run tsc:app -- src/main.tsx src/api/sse.test.ts src/evaluation/scoring.test.ts src/evaluation/runner.test.ts src/evaluation/storage.test.ts src/ask/trace.test.ts",
+		"typecheck:node": "tsc --noEmit --strict --target es2023 --lib ES2023 --module nodenext --types node --skipLibCheck --allowImportingTsExtensions --verbatimModuleSyntax --moduleDetection force --noUnusedLocals --noUnusedParameters --erasableSyntaxOnly --noFallthroughCasesInSwitch vite.config.ts"
+	},
+	"dependencies": {
+		"@cloudscape-design/components": "^3.0.1404",
+		"@cloudscape-design/global-styles": "^1.0.71",
+		"oidc-client-ts": "^3.5.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"react-markdown": "^10.1.0",
+		"react-oidc-context": "^3.3.1",
+		"remark-gfm": "^4.0.1"
+	},
+	"devDependencies": {
+		"@types/node": "^24.19.2",
+		"@types/react": "^19.3.0",
+		"@types/react-dom": "^19.3.0",
+		"@vitejs/plugin-react": "^6.1.2",
+		"oxlint": "^1.88.0",
+		"typescript": "~6.0.3",
+		"vite": "^8.3.4",
+		"vitest": "^5.0.5"
+	},
+	"license": "MIT-0"
+}

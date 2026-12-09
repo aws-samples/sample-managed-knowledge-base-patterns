@@ -1,0 +1,437 @@
+{
+  "questions": [
+    {
+      "id": "Q01",
+      "group": "author",
+      "text": "reports written by Mary Major",
+      "expected": [
+        "report-01",
+        "report-02",
+        "report-03",
+        "report-04",
+        "report-05"
+      ]
+    },
+    {
+      "id": "Q02",
+      "group": "author",
+      "text": "Akua Mansa monthly report",
+      "expected": [
+        "report-11",
+        "report-12",
+        "report-13",
+        "report-14",
+        "report-15"
+      ]
+    },
+    {
+      "id": "Q03",
+      "group": "author",
+      "text": "what did Paulo Santos report",
+      "expected": [
+        "report-26",
+        "report-27",
+        "report-28",
+        "report-29",
+        "report-30"
+      ]
+    },
+    {
+      "id": "Q04",
+      "group": "model",
+      "text": "service report for the XR-350",
+      "expected": [
+        "report-02",
+        "report-06",
+        "report-15",
+        "report-19",
+        "report-23",
+        "report-27",
+        "report-31",
+        "report-40",
+        "report-44",
+        "report-48"
+      ]
+    },
+    {
+      "id": "Q05",
+      "group": "model",
+      "text": "HV-1200 inspection results",
+      "expected": [
+        "report-04",
+        "report-08",
+        "report-12",
+        "report-16",
+        "report-25",
+        "report-29",
+        "report-33",
+        "report-37",
+        "report-41",
+        "report-50"
+      ]
+    },
+    {
+      "id": "Q06",
+      "group": "model",
+      "text": "DL-45 maintenance report",
+      "expected": [
+        "report-05",
+        "report-09",
+        "report-13",
+        "report-17",
+        "report-21",
+        "report-30",
+        "report-34",
+        "report-38",
+        "report-42",
+        "report-46"
+      ]
+    },
+    {
+      "id": "Q07",
+      "group": "project",
+      "text": "status of project Kestrel",
+      "expected": [
+        "report-01",
+        "report-06",
+        "report-11",
+        "report-21",
+        "report-31",
+        "report-41"
+      ]
+    },
+    {
+      "id": "Q08",
+      "group": "project",
+      "text": "Osprey progress update",
+      "expected": [
+        "report-01",
+        "report-02",
+        "report-12",
+        "report-22",
+        "report-32",
+        "report-42"
+      ]
+    },
+    {
+      "id": "Q09",
+      "group": "project",
+      "text": "project Lantern report",
+      "expected": [
+        "report-08",
+        "report-18",
+        "report-21",
+        "report-28",
+        "report-38",
+        "report-48"
+      ]
+    },
+    {
+      "id": "Q10",
+      "group": "status",
+      "text": "approved reports",
+      "expected": [
+        "report-01",
+        "report-04",
+        "report-07",
+        "report-10",
+        "report-13",
+        "report-16",
+        "report-19",
+        "report-22",
+        "report-25",
+        "report-28",
+        "report-31",
+        "report-34",
+        "report-37",
+        "report-40",
+        "report-43",
+        "report-46",
+        "report-49"
+      ]
+    },
+    {
+      "id": "Q11",
+      "group": "status",
+      "text": "archived service reports",
+      "expected": [
+        "report-03",
+        "report-06",
+        "report-09",
+        "report-12",
+        "report-15",
+        "report-18",
+        "report-21",
+        "report-24",
+        "report-27",
+        "report-30",
+        "report-33",
+        "report-36",
+        "report-39",
+        "report-42",
+        "report-45",
+        "report-48"
+      ]
+    },
+    {
+      "id": "Q12",
+      "group": "status",
+      "text": "reports that are still in draft",
+      "expected": [
+        "report-02",
+        "report-05",
+        "report-08",
+        "report-11",
+        "report-14",
+        "report-17",
+        "report-20",
+        "report-23",
+        "report-26",
+        "report-29",
+        "report-32",
+        "report-35",
+        "report-38",
+        "report-41",
+        "report-44",
+        "report-47",
+        "report-50"
+      ]
+    },
+    {
+      "id": "Q13",
+      "group": "combined",
+      "text": "Richard Roe report on the XR-350",
+      "expected": [
+        "report-06"
+      ]
+    },
+    {
+      "id": "Q14",
+      "group": "combined",
+      "text": "approved HV-1200 reports",
+      "expected": [
+        "report-04",
+        "report-16",
+        "report-25",
+        "report-37"
+      ]
+    },
+    {
+      "id": "Q15",
+      "group": "combined",
+      "text": "draft report about project Harbor by Carlos Salazar",
+      "expected": [
+        "report-17"
+      ]
+    },
+    {
+      "id": "C01",
+      "group": "control",
+      "text": "how did response time change after the dispatch schedule was revised",
+      "expected": [
+        "report-01"
+      ]
+    },
+    {
+      "id": "C02",
+      "group": "control",
+      "text": "which unit needed a bearing replacement",
+      "expected": [
+        "report-08"
+      ]
+    },
+    {
+      "id": "C03",
+      "group": "control",
+      "text": "coolant leak repair",
+      "expected": [
+        "report-15"
+      ]
+    },
+    {
+      "id": "C04",
+      "group": "control",
+      "text": "corrosion on outdoor cabinets at the coastal site",
+      "expected": [
+        "report-24"
+      ]
+    },
+    {
+      "id": "C05",
+      "group": "control",
+      "text": "site visit postponed because of road closures",
+      "expected": [
+        "report-50"
+      ]
+    },
+    {
+      "id": "V01",
+      "group": "variant",
+      "text": "reports written by mary major",
+      "note": "Lowercase",
+      "expected": [
+        "report-01",
+        "report-02",
+        "report-03",
+        "report-04",
+        "report-05"
+      ]
+    },
+    {
+      "id": "V02",
+      "group": "variant",
+      "text": "reports written by Major",
+      "note": "Surname only",
+      "expected": [
+        "report-01",
+        "report-02",
+        "report-03",
+        "report-04",
+        "report-05"
+      ]
+    },
+    {
+      "id": "V03",
+      "group": "variant",
+      "text": "reports written by Major, Mary",
+      "note": "Reversed order",
+      "expected": [
+        "report-01",
+        "report-02",
+        "report-03",
+        "report-04",
+        "report-05"
+      ]
+    },
+    {
+      "id": "V04",
+      "group": "variant",
+      "text": "reports written by M. Major",
+      "note": "Initial",
+      "expected": [
+        "report-01",
+        "report-02",
+        "report-03",
+        "report-04",
+        "report-05"
+      ]
+    },
+    {
+      "id": "V05",
+      "group": "variant",
+      "text": "service report for the XR350",
+      "note": "No hyphen",
+      "expected": [
+        "report-02",
+        "report-06",
+        "report-15",
+        "report-19",
+        "report-23",
+        "report-27",
+        "report-31",
+        "report-40",
+        "report-44",
+        "report-48"
+      ]
+    },
+    {
+      "id": "V06",
+      "group": "variant",
+      "text": "service report for the XR 350",
+      "note": "Space instead of hyphen",
+      "expected": [
+        "report-02",
+        "report-06",
+        "report-15",
+        "report-19",
+        "report-23",
+        "report-27",
+        "report-31",
+        "report-40",
+        "report-44",
+        "report-48"
+      ]
+    },
+    {
+      "id": "V07",
+      "group": "variant",
+      "text": "reports that have been signed off",
+      "note": "Paraphrase of approved",
+      "expected": [
+        "report-01",
+        "report-04",
+        "report-07",
+        "report-10",
+        "report-13",
+        "report-16",
+        "report-19",
+        "report-22",
+        "report-25",
+        "report-28",
+        "report-31",
+        "report-34",
+        "report-37",
+        "report-40",
+        "report-43",
+        "report-46",
+        "report-49"
+      ]
+    },
+    {
+      "id": "V08",
+      "group": "variant",
+      "text": "Plant 2 expansion update",
+      "note": "Formal project name, stored in the list",
+      "expected": [
+        "report-09",
+        "report-16",
+        "report-19",
+        "report-29",
+        "report-39",
+        "report-49"
+      ]
+    },
+    {
+      "id": "V09",
+      "group": "variant",
+      "text": "Line 4 retrofit update",
+      "note": "Formal project name, not stored",
+      "expected": [
+        "report-06",
+        "report-16",
+        "report-26",
+        "report-31",
+        "report-36",
+        "report-46"
+      ]
+    },
+    {
+      "id": "V10",
+      "group": "variant",
+      "text": "reports from the Field Service department",
+      "note": "Field isn't searchable",
+      "expected": [
+        "report-01",
+        "report-02",
+        "report-03",
+        "report-04",
+        "report-05",
+        "report-06",
+        "report-07",
+        "report-08",
+        "report-09",
+        "report-10",
+        "report-16",
+        "report-17",
+        "report-18",
+        "report-19",
+        "report-20",
+        "report-41",
+        "report-42",
+        "report-43",
+        "report-44",
+        "report-45"
+      ]
+    }
+  ]
+}
