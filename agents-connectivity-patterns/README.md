@@ -9,9 +9,7 @@ Gateway's Managed KB connector as a single tool: `AgenticRetrieveStream`. The ag
 frameworks and hosting choices show different ways to reach that same managed
 retrieval, each with a different identity and trust boundary.
 
-> **Status:** internal only. All three patterns are verified end to end against AWS.
-> Pattern 2 also passes from a local container with no AWS credentials, and Pattern 3
-> with Claude, Gemini, and OpenAI.
+
 
 ## Patterns
 
