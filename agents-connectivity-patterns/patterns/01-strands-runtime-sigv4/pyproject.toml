@@ -1,0 +1,61 @@
+[project]
+name = "mkb-strands-runtime-sigv4"
+version = "0.1.0"
+description = "Pattern 1: Strands agent on AgentCore Runtime retrieving from a Managed Knowledge Base through AgentCore Gateway with SigV4"
+requires-python = ">=3.12,<3.13"
+# Local tooling: CDK app, ingest and smoke-test scripts, Streamlit UI.
+dependencies = [
+    "aws-cdk-lib>=2.272.0",
+    "boto3>=1.43.108",
+    "constructs>=10.4",
+    "mcp>=1.30,<2",
+    "mcp-proxy-for-aws>=1.7.0",
+    "pyyaml>=6.0",
+    "streamlit>=1.65",
+]
+
+[dependency-groups]
+# Installed into the AgentCore Runtime image with `uv sync --only-group agent`.
+agent = [
+    "bedrock-agentcore>=1.24.0",
+    "boto3>=1.43.108",
+    "mcp-proxy-for-aws>=1.7.0",
+    "strands-agents>=1.57.2",
+]
+dev = [
+    "httpx>=0.28.1",
+    "mypy>=1.11",
+    "pytest>=8.3",
+    "ruff>=0.6",
+    "types-pyyaml>=6.0",
+]
+
+[tool.uv]
+package = false
+default-groups = ["agent", "dev"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = ["scripts", "agent/src", "ui", "infra", "../../corpus"]
+explicit_package_bases = true
+
+[tool.pytest.ini_options]
+pythonpath = ["scripts", "agent/src", "ui", "../../corpus"]
+testpaths = ["tests"]
+addopts = "-m 'not e2e' -p no:cacheprovider"
+markers = ["e2e: provider-costing end-to-end tests; run with ./test.sh --e2e"]
+
+[[tool.mypy.overrides]]
+module = ["boto3", "boto3.*", "botocore", "botocore.*", "mcp_proxy_for_aws", "mcp_proxy_for_aws.*"]
+ignore_missing_imports = true

@@ -1,0 +1,37 @@
+# Suggested questions shown in the Streamlit app. Required facts per question are in
+# expected-answers.yaml. scripts/generate-corpus.sh validates both against the documents.
+questions:
+  - id: severity-one
+    kind: lookup
+    prompt: What is the initial response target for a Severity 1 incident?
+    expected_sources:
+      - support-policy.md
+
+  - id: eu-maintenance
+    kind: lookup
+    prompt: When is the standard maintenance window for an EU fleet?
+    expected_sources:
+      - maintenance-windows.md
+
+  - id: water-damage
+    kind: lookup
+    prompt: Is battery water damage covered by the standard warranty?
+    expected_sources:
+      - warranty-and-returns.md
+
+  - id: telemetry-export
+    kind: cross-document
+    prompt: Which plan can export raw telemetry, and how long is telemetry retained?
+    expected_sources:
+      - product-and-plans.md
+      - security-and-data.md
+
+  - id: incident-during-maintenance
+    kind: cross-document
+    prompt: >-
+      An EU Fleet Pro customer has a Severity 1 incident during maintenance. What
+      support response and maintenance information applies?
+    expected_sources:
+      - support-policy.md
+      - maintenance-windows.md
+      - product-and-plans.md
