@@ -1,0 +1,36 @@
+name: terraform-examples
+# Scoped to one pattern. Patterns share no build system, so each gets its own
+# workflow filtered to its own directory: a change to another pattern must not
+# run this, and a change here must not run theirs. Repository-wide checks that
+# do not care about language live in repo.yml.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'terraform-examples/**'
+      - '.github/workflows/terraform-examples.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'terraform-examples/**'
+      - '.github/workflows/terraform-examples.yml'
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: terraform-examples
+jobs:
+  verify:
+    name: Format and validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      # The examples need Terraform 1.5 or later; multi-source needs 1.9.
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: '1.17.2'
+          terraform_wrapper: false
+      # terraform fmt -check, then init -backend=false and validate in each
+      # example. CI has no AWS credentials, so nothing is planned or deployed.
+      - name: Check
+        run: make check

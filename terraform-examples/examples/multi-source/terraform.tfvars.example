@@ -1,0 +1,18 @@
+# Copy to terraform.tfvars and edit. terraform.tfvars is gitignored.
+
+region = "us-east-1"
+name   = "tfex-yourname"
+
+# The S3 data source works on its own. Set enable_sharepoint = true and replace
+# the placeholders below once the SharePoint prerequisites exist. The values
+# below are placeholders and do not exist.
+enable_sharepoint      = false
+sharepoint_tenant_id   = "00000000-0000-0000-0000-000000000000"
+sharepoint_site_urls   = ["https://contoso.sharepoint.com/sites/example-site"]
+sharepoint_secret_arn  = "arn:aws:secretsmanager:us-east-1:111122223333:secret:example-sharepoint-credentials-AbCdEf"
+sharepoint_cert_bucket = "example-connector-certs"
+sharepoint_cert_key    = "certs/sharepoint.p12"
+sharepoint_acl_enabled = true
+
+start_ingestion_on_apply = false
+wait_for_ingestion       = false

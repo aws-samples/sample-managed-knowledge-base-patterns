@@ -1,0 +1,12 @@
+# Copy to terraform.tfvars and edit. terraform.tfvars is gitignored.
+
+region = "us-east-1"
+
+# Put something that identifies you in the name, so the resources are easy to
+# find and clean up in a shared account.
+name = "tfex-yourname"
+
+# Start the first sync during apply instead of running the
+# start_ingestion_command output yourself. Needs the AWS CLI v2.
+start_ingestion_on_apply = true
+wait_for_ingestion       = true

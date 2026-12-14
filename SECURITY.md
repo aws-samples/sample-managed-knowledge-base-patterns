@@ -51,6 +51,10 @@ authorization behavior.
 - [tabular-search](tabular-search/SECURITY.md): who can read the sample
   files, what `bedrock:GetDocumentContent` in the caller policy allows, and
   how the knowledge base role stays in step with the policies in `iam/`.
+- [terraform-examples](terraform-examples/SECURITY.md): what the knowledge
+  base role in each example can read, why `userContext.userId` must come from
+  a verified sign-in on an ACL-enabled SharePoint data source, and what the
+  optional ingestion trigger runs on your machine.
 - [unified-search](unified-search/SECURITY.md): why
   `userContext.userId` must come from a verified token, and how to confirm
   what a given user is permitted to read.

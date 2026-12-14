@@ -1,0 +1,27 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Terraform working directories, state, and plans. State holds resource IDs
+# and ARNs, and can hold secrets.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Provider lock files. These examples are meant to be copied and pinned in your
+# own repository, so no lock file is committed here.
+.terraform.lock.hcl
+
+# Your values. Only the *.tfvars.example files are committed.
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
