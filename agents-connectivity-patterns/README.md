@@ -10,7 +10,6 @@ frameworks and hosting choices show different ways to reach that same managed
 retrieval, each with a different identity and trust boundary.
 
 
-
 ## Patterns
 
 | Pattern | Agent runs on | MCP call made by | Gateway auth | 
@@ -84,6 +83,27 @@ together.
         ├── scripts/        Step scripts, including ask-model.sh --provider <name>
         └── tests/
 ```
+
+## Getting this sample
+
+This sample lives in the
+[sample-managed-knowledge-base-patterns](https://github.com/aws-samples/sample-managed-knowledge-base-patterns)
+repository alongside other patterns that share no code with it. To get only this one,
+have Git fetch only this directory. With `--filter=blob:none`, the file contents of the
+other patterns are never downloaded.
+
+```bash
+# Clone the repository structure without any file contents
+git clone --filter=blob:none --sparse \
+  https://github.com/aws-samples/sample-managed-knowledge-base-patterns.git
+cd sample-managed-knowledge-base-patterns
+
+# Fetch only this sample
+git sparse-checkout set agents-connectivity-patterns
+cd agents-connectivity-patterns
+```
+
+This fetches all three patterns and the shared `corpus/` they deploy from.
 
 ## Getting started
 
