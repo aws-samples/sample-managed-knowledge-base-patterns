@@ -61,8 +61,12 @@ async function bootstrap(): Promise<void> {
   // The global authentication guard is registered by `AuthModule`, exempting only
   // /health.
 
-  await app.listen(port);
-  logger.log(`Listening on port ${port}`);
+  // Loopback by default so a local run is not reachable from the network. Set
+  // HOST (e.g. 0.0.0.0 inside a container whose port is published only to a
+  // load balancer) to listen more widely.
+  const host = process.env.HOST ?? '127.0.0.1';
+  await app.listen(port, host);
+  logger.log(`Listening on ${host}:${port}`);
 }
 
 void bootstrap();
