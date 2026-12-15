@@ -7,7 +7,7 @@ PY="$PATTERN_DIR/.venv/bin/python"
 DEFAULT_REGION="us-east-1"
 
 # Pinned AWS CDK CLI, run through npx so no global install is needed.
-CDK_CLI_VERSION="2.1144.0"
+CDK_CLI_VERSION="2.1150.0"
 cdk() { npx --yes "aws-cdk@${CDK_CLI_VERSION}" "$@"; }
 
 # ---------------------------------------------------------------------------
