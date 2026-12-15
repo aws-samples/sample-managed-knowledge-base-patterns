@@ -1,0 +1,20 @@
+# Copy to terraform.tfvars and replace every value. terraform.tfvars is
+# gitignored. The values below are placeholders and do not exist.
+
+region = "us-east-1"
+name   = "example-sharepoint"
+
+tenant_id = "00000000-0000-0000-0000-000000000000"
+site_urls = ["https://contoso.sharepoint.com/sites/example-site"]
+
+secret_arn = "arn:aws:secretsmanager:us-east-1:111122223333:secret:example-sharepoint-credentials-AbCdEf"
+
+cert_bucket = "example-connector-certs"
+cert_key    = "certs/sharepoint.p12"
+
+acl_enabled = true
+
+# Start the first crawl during apply. A SharePoint crawl can run for hours, so
+# the apply does not wait for it unless wait_for_ingestion is true.
+start_ingestion_on_apply = false
+wait_for_ingestion       = false
