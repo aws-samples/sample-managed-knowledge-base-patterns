@@ -15,7 +15,7 @@
     "seed:render": "tsx scripts/render-seed.ts"
   },
   "dependencies": {
-    "aws-cdk-lib": "2.273.0",
+    "aws-cdk-lib": "2.279.0",
     "cdk-nag": "3.0.2",
     "constructs": "10.8.1",
     "dotenv": "17.4.2"

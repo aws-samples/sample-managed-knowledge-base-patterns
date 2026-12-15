@@ -208,11 +208,7 @@ export function acknowledgeStackFindings(
           { finding: corpusObjects('*'), reason },
         ],
       });
-      acknowledge(
-        child,
-        'AwsSolutions-L1',
-        'The handler runtime is managed by AWS CDK.',
-      );
     }
+    acknowledge(child, 'AwsSolutions-L1', 'The handler runtime is managed by AWS CDK.');
   }
 }
