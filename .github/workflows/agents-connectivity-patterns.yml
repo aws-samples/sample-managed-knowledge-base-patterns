@@ -1,0 +1,98 @@
+name: agents-connectivity-patterns
+
+# Scoped to one directory. Patterns share no build system, so each gets its own
+# workflow filtered to its own directory: a change to another pattern must not
+# run this, and a change here must not run theirs. Repository-wide checks that
+# do not care about language live in repo.yml.
+#
+# The three samples are separate uv projects, so each job runs once per sample.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'agents-connectivity-patterns/**'
+      - '.github/workflows/agents-connectivity-patterns.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'agents-connectivity-patterns/**'
+      - '.github/workflows/agents-connectivity-patterns.yml'
+
+permissions:
+  contents: read
+
+env:
+  # The CDK library for Python runs on Node.js.
+  NODE_VERSION: '22'
+  UV_PYTHON: '3.12'
+
+jobs:
+  verify:
+    name: Lint, type-check, test, synth (${{ matrix.pattern }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pattern:
+          - 01-strands-runtime-sigv4
+          - 02-openai-agents-sdk-ecs-jwt
+          - 03-hosted-mcp-connector-jwt
+    defaults:
+      run:
+        working-directory: agents-connectivity-patterns/patterns/${{ matrix.pattern }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+
+      # test.sh needs the .venv this creates.
+      - name: Install
+        run: uv sync --frozen
+
+      # ruff, mypy --strict, and the unit and contract tests. The end-to-end
+      # tests need a deployment and do not run here.
+      - name: Lint and test
+        run: ./test.sh
+
+      # The path deploy.sh takes, with the CLI pinned in scripts/lib.sh.
+      # app.py requires its settings, so .env.example supplies them. CI has no
+      # AWS credentials, so nothing is deployed.
+      - name: Synthesize infrastructure
+        shell: bash
+        run: |
+          set -euo pipefail
+          source scripts/lib.sh
+          set -a
+          source .env.example
+          set +a
+          cdk synth --quiet --no-notices
+
+  # pip-audit has no severity threshold, so any advisory blocks; accept one
+  # with --ignore-vuln.
+  audit-python:
+    name: Python dependency audit (${{ matrix.pattern }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pattern:
+          - 01-strands-runtime-sigv4
+          - 02-openai-agents-sdk-ecs-jwt
+          - 03-hosted-mcp-connector-jwt
+    defaults:
+      run:
+        working-directory: agents-connectivity-patterns/patterns/${{ matrix.pattern }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+
+      - name: Dependency audit
+        run: |
+          uv export --frozen --all-groups --no-emit-project --format requirements-txt --output-file "$RUNNER_TEMP/requirements.txt"
+          uvx pip-audit@2.10.0 --disable-pip --no-deps --vulnerability-service osv -r "$RUNNER_TEMP/requirements.txt"

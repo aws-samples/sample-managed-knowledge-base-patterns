@@ -1,0 +1,43 @@
+# Required facts per suggested question. Tests pass when, for every fact, at least one
+# any_of option appears in the answer (case-insensitive). Never compare exact prose.
+answers:
+  - id: severity-one
+    required_facts:
+      - id: standard-sev1-target
+        any_of: ["30 minutes", "30-minute", "30 min"]
+
+  - id: eu-maintenance
+    required_facts:
+      - id: day
+        any_of: ["Tuesday"]
+      - id: start
+        any_of: ["01:00", "1:00", "1 AM", "1am"]
+      - id: end
+        any_of: ["03:00", "3:00", "3 AM", "3am"]
+      - id: timezone
+        any_of: ["UTC"]
+
+  - id: water-damage
+    required_facts:
+      - id: submersion
+        any_of: ["submersion", "submerged", "submerging"]
+      - id: rain-covered
+        any_of: ["rain"]
+
+  - id: telemetry-export
+    required_facts:
+      - id: plan
+        any_of: ["Fleet Pro"]
+      - id: raw-retention
+        any_of: ["13 months", "13-month"]
+
+  - id: incident-during-maintenance
+    required_facts:
+      - id: priority-sev1-target
+        any_of: ["15 minutes", "15-minute", "15 min"]
+      - id: eu-window-day
+        any_of: ["Tuesday"]
+      - id: eu-window-start
+        any_of: ["01:00", "1:00", "1 AM", "1am"]
+      - id: not-paused
+        any_of: ["not paused", "still apply", "continue to apply", "remain in effect"]

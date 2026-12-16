@@ -1,0 +1,25 @@
+# Local environment. `.env.example` files are the documented template and are
+# tracked; everything else may hold real values.
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Per-pattern deployment state and CDK output. A cloud assembly holds the
+# resolved template, which embeds the deploying AWS account ID.
+patterns/*/build/*
+!patterns/*/build/.gitkeep
+patterns/*/cdk.out/
+
+patterns/*/cdk.context.json
+
+# Editor and OS
+.DS_Store
+.vscode/

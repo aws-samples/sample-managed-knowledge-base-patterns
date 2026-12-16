@@ -1,0 +1,19 @@
+corpus_version: 1.0.0
+seed: 20261005
+generator: corpus/generate_corpus.py
+documents:
+- name: product-and-plans.md
+  sha256: b03013110bc8b716c720e62003fe289098b269e9c5ea268cf06be71087d1c50c
+  bytes: 2003
+- name: support-policy.md
+  sha256: f162b1d5aae8b59b1ea9253b4ae9e6f56fd57e90f1108be6d4939b8141b83eca
+  bytes: 1934
+- name: maintenance-windows.md
+  sha256: ed540177deac824d32f7b4c9891848f4d85b902014e6f7e1ce0defaf1d5f8cbe
+  bytes: 1335
+- name: warranty-and-returns.md
+  sha256: 8c78149dca58fee1c2500c611c813b6dd89e06e0c172eecc1ced19c7eba40b9b
+  bytes: 1588
+- name: security-and-data.md
+  sha256: ddec8a00cfe1b3db0ed78cdb3df8bce962a53ae16ac9ade16c0e739e3f6b6813
+  bytes: 1488

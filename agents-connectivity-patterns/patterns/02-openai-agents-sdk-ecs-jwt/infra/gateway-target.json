@@ -1,0 +1,27 @@
+{
+  "_comment": "Managed KB connector target. ${KNOWLEDGE_BASE_ID} is substituted by infra/stack.py; the model never sees it.",
+  "name": "managed-kb",
+  "connectorId": "bedrock-knowledge-bases",
+  "enabledTools": ["AgenticRetrieveStream"],
+  "configurations": [
+    {
+      "name": "AgenticRetrieveStream",
+      "parameterValues": {
+        "retrievers": [
+          {
+            "description": "Northstar Fleet Services product, support, maintenance, warranty, and data policies",
+            "configuration": {
+              "knowledgeBase": {
+                "knowledgeBaseId": "${KNOWLEDGE_BASE_ID}"
+              }
+            }
+          }
+        ],
+        "agenticRetrieveConfiguration": {
+          "foundationModelType": "MANAGED",
+          "rerankingModelType": "MANAGED"
+        }
+      }
+    }
+  ]
+}
