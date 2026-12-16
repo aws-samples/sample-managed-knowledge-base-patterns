@@ -95,6 +95,14 @@ export function addNagSuppressions(stack: cdk.Stack): void {
 				"The CDK BucketDeployment handler runtime is managed by AWS CDK.",
 			);
 		}
+		// The singleton function of AwsCustomResource.
+		if (/^AWS[0-9a-f]{32}$/.test(child.node.id)) {
+			acknowledge(
+				child,
+				"AwsSolutions-L1",
+				"The AwsCustomResource handler runtime is managed by AWS CDK.",
+			);
+		}
 	}
 
 	const bucket = stack.node.findChild("DocumentsBucket");

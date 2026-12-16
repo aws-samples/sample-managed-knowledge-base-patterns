@@ -85,6 +85,13 @@ export function addNagSuppressions(stack: cdk.Stack): void {
 		"AwsSolutions-SF2",
 		"X-Ray tracing is off in the sample to keep its cost at zero. For production, set tracingEnabled on the state machine if you trace requests end to end.",
 	);
+	for (const id of ["StartFunction", "SweepFunction"]) {
+		acknowledge(
+			ingestionEvents.node.findChild(id),
+			"AwsSolutions-L1",
+			"The function pins Python 3.14, the runtime the sample is tested with. For production, move to the latest Python runtime after testing the function on it.",
+		);
+	}
 
 	// EventBridge Scheduler's role for the sweep target is a child of the
 	// stack, named after a hash of the target.

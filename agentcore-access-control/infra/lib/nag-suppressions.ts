@@ -177,7 +177,31 @@ export function addNagSuppressions(stack: cdk.Stack, scope: NagScope): void {
 				"The CDK BucketDeployment handler runtime is managed by AWS CDK.",
 			);
 		}
+		// The singleton function of AwsCustomResource.
+		if (/^AWS[0-9a-f]{32}$/.test(child.node.id)) {
+			acknowledge(
+				child,
+				"AwsSolutions-L1",
+				"The AwsCustomResource handler runtime is managed by AWS CDK.",
+			);
+		}
 	}
+
+	// The sample's own functions pin the Python runtime they are tested with.
+	const pinnedPythonReason =
+		"The function pins Python 3.14, the runtime the sample is tested with. Move to the latest Python runtime after testing the function on it.";
+	for (const fn of [
+		scope.identity.node.findChild("PreTokenGeneration"),
+		scope.identity.node.findChild("SetDemoUserPassword"),
+		...(scope.gateway.interceptor ? [scope.gateway.interceptor] : []),
+	]) {
+		acknowledge(fn, "AwsSolutions-L1", pinnedPythonReason);
+	}
+	acknowledge(
+		scope.identity.node.findChild("DemoUserPasswordProvider"),
+		"AwsSolutions-L1",
+		"The runtime of the custom resource provider framework is managed by AWS CDK.",
+	);
 
 	for (const bucket of [scope.hosting.bucket, scope.knowledgeBase.bucket]) {
 		acknowledge(
